@@ -413,7 +413,7 @@ const contactPage = c => {
   return `<div class="inner-page in-contact">
   ${hero(c,{title,lead:c.t('Kongsi keperluan aluminium, kaca atau pembinaan anda.','Share your aluminium, glass or construction requirements.'),style:'in-compact-hero',file:'contact-hero',alt:c.t('Bangunan dua tingkat dengan fasad kaca','Two-storey building with a glass frontage'),showInfo:false})}
   <section class="in-wrap in-section in-contact-options in-grid in-grid-three" aria-label="${title}">
-    <article class="in-card">${icon(c,'phone')}<h2>${c.t('Telefon','Phone')}</h2><p><strong>${phone}</strong></p>${btn(c,tel,c.t('Hubungi Sekarang','Call Now'),'', 'arrow')}</article>
+    <article class="in-card">${icon(c,'phone')}<h2>${c.t('Telefon','Phone')}</h2><p><strong><a href="${tel}">${phone}</a><br><a href="tel:+601162221401">011-6222 1401</a></strong></p>${btn(c,tel,c.t('Hubungi Sekarang','Call Now'),'', 'arrow')}</article>
     <article class="in-card">${icon(c,'whatsapp')}<h2>WhatsApp</h2><p>${c.t('Bincangkan keperluan anda.','Discuss what you need.')}</p>${whatsapp(c)}</article>
     <article class="in-card">${icon(c,'pin')}<h2>${c.t('Lokasi','Location')}</h2><p>${location}</p></article>
   </section>
