@@ -90,6 +90,7 @@ if(serviceMenu){
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href]');if(!link)return;
  const event=link.protocol==='tel:'?'phone':link.hostname==='wa.me'?'whatsapp':null;
+ if(event==='whatsapp') window.gtag?.('event','whatsapp_click',{site_language:ms?'ms':'en'});
  if(event)fetch('/api/contact-click',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event,lang:ms?'ms':'en'}),keepalive:true}).catch(()=>{});
 });
 
