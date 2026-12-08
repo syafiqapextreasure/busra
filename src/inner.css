@@ -17,7 +17,7 @@
 .inner-page h1, .inner-page h2, .inner-page h3 { line-height: 1.13; text-wrap: balance; }
 .inner-page h1 { font-size: clamp(35px, 5.1vw, 88px); font-weight: 800; letter-spacing: -.045em; }
 .inner-page h2 { font-size: clamp(25px, 3.25vw, 58px); font-weight: 800; letter-spacing: -.04em; }
-.inner-page h3 { font-size: clamp(17px, 1.55vw, 28px); font-weight: 750; letter-spacing: -.02em; }
+.inner-page h3, .in-card-copy h2 { font-size: clamp(17px, 1.55vw, 28px); font-weight: 750; letter-spacing: -.02em; }
 .inner-page img { display: block; width: 100%; object-fit: cover; }
 .inner-page svg { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.18em; }
 .inner-page a:focus-visible, .inner-page button:focus-visible, .inner-page summary:focus-visible, .inner-page input:focus-visible, .inner-page select:focus-visible, .inner-page textarea:focus-visible { outline: 3px solid #268c5a; outline-offset: 3px; }
@@ -316,7 +316,7 @@
   }
   .inner-page h1 { font-size: clamp(42px,4.5vw,84px); text-wrap: initial; }
   .inner-page h2 { font-size: clamp(30px,3.65vw,64px); }
-  .inner-page h3 { font-size: clamp(18px,1.76vw,33px); }
+  .inner-page h3, .in-card-copy h2 { font-size: clamp(18px,1.76vw,33px); }
   .in-hero-grid { grid-template-columns: minmax(0,43.5%) minmax(0,56.5%); }
   .in-hero-copy { align-self: start; padding-right: 2.1vw; }
   .inner-page .in-hero-photo { aspect-ratio: 1.26; }
@@ -384,3 +384,9 @@
 .in-button, .in-chips button, .in-faq-inline .in-question summary, .in-field, .in-index > a, .in-contents ol { font-size: max(14px,.86em); }
 
 
+
+/* Keep quote field labels and option text readable on narrow screens. */
+@media (max-width: 600px) {
+  .in-quote-layout .in-fields { grid-template-columns: minmax(0, 1fr); }
+  .in-quote-layout .in-field-wide { grid-column: auto; }
+}

@@ -225,13 +225,13 @@ const process = (c, construction = false) => `<section class="in-band in-process
     <span class="in-step-icon">${icon(c, symbol)}</span><div><h3><span class="in-step-number">0${i+1}</span> ${c.t(ms,en)}</h3><p>${c.t(bodyMs,bodyEn)}</p></div>
   </li>`).join('')}</ol></div></section>`;
 const faqItems = (c, items, open = []) => items.map(([qMs,qEn,aMs,aEn], index) => `<details class="in-question"${open.includes(index) ? ' open' : ''}><summary>${c.t(qMs,qEn)}<span class="in-question-mark" aria-hidden="true"></span></summary><p>${c.t(aMs,aEn)}</p></details>`).join('');
-const card = (c, { title, image, alt = title, copy, href, label, category, group, className = '' }) => {
-  const content = `${c.img(image, alt, 'in-card-photo')}<div class="in-card-copy"><h3>${title}</h3>${category ? `<span class="in-card-category">${icon(c, 'tag')}${category}</span>` : ''}${copy ? `<p>${copy}</p>` : ''}${href ? `<span class="in-card-link">${label ?? ''}${icon(c, 'arrow')}</span>` : ''}</div>`;
+const card = (c, { title, image, alt = title, copy, href, label, category, group, headingTag = 'h3', className = '' }) => {
+  const content = `${c.img(image, alt, 'in-card-photo')}<div class="in-card-copy"><${headingTag}>${title}</${headingTag}>${category ? `<span class="in-card-category">${icon(c, 'tag')}${category}</span>` : ''}${copy ? `<p>${copy}</p>` : ''}${href ? `<span class="in-card-link">${label ?? ''}${icon(c, 'arrow')}</span>` : ''}</div>`;
   return `<article class="in-card ${className}"${group ? ` data-filter-item="${group}"` : ''}>${href ? `<a href="${href}">${content}</a>` : content}</article>`;
 };
 const serviceCard = (c, key, full = false) => card(c, {
   title: name(c, key), image: media[key] + '-hero', alt: '', href: c.url(key),
-  copy: full ? pick(c, products[key].lead) : '', group: full ? products[key].category : '',
+  headingTag: full ? 'h2' : 'h3', copy: full ? pick(c, products[key].lead) : '', group: full ? products[key].category : '',
 });
 const cta = (c, title, description, { key, dark = false, centered = false, includeWa = true } = {}) => `<section class="${dark ? 'in-band' : ''}"><div class="in-wrap in-cta${centered ? ' in-centered' : ''}"><div>${heading(title)}${description ? `<p>${description}</p>` : ''}</div>${includeWa ? actions(c,key,dark) : quoteButton(c,key)}</div></section>`;
 const iconCards = (c, items) => `<div class="in-grid in-grid-three">${items.map(([ms,en,bodyMs,bodyEn,symbol]) => `<article class="in-card in-icon-card">${icon(c,symbol)}<h3>${c.t(ms,en)}</h3><p>${c.t(bodyMs,bodyEn)}</p></article>`).join('')}</div>`;
@@ -323,7 +323,7 @@ const projectsPage = c => `<div class="inner-page in-projects">
     <a class="works-project-link" href="${c.url('site-works')}">${c.t('Lihat foto kerja di tapak','Browse site work photographs')} ${c.icon('arrow')}</a>
     ${chips(c,[['all','Semua','All'],['residential','Kediaman','Residential'],['commercial','Komersial','Commercial'],['aluminium','Aluminium','Aluminium'],['glass','Kaca','Glass']])}
     <div class="in-grid in-grid-two in-project-directory">${projects.map(([ms,en,bodyMs,bodyEn,file,group,key]) => card(c, {
-      title:c.t(ms,en),image:'project-' + file,alt:'',copy:c.t(bodyMs,bodyEn),group,href:c.url(key),
+      headingTag:'h2',title:c.t(ms,en),image:'project-' + file,alt:'',copy:c.t(bodyMs,bodyEn),group,href:c.url(key),
       label:key === 'project-detail' ? c.t('Lihat Butiran','View Details') : c.t('Lihat Perkhidmatan','View Service'),
       category:group.startsWith('residential') ? c.t('Kediaman','Residential') : c.t('Komersial','Commercial'),
     })).join('')}</div>
@@ -517,7 +517,7 @@ const privacySections = [
   ['retention','Tempoh Penyimpanan','Retention','Tempoh simpanan dan kaedah pemadaman akan dinyatakan selepas dasar syarikat disahkan.','The notice will set out retention periods and deletion methods after the company confirms its policy.'],
   ['choices','Pilihan Anda','Your Choices','Hubungi kami untuk pertanyaan atau pembetulan maklumat yang telah dikongsi.','Contact us with questions or to correct information you shared.'],
   ['contact','Hubungi BUSRA','Contact BUSRA'],
-  ['technology','Analitik & Teknologi Laman','Analytics & Website Technology','Laman menyimpan jumlah harian klik telefon, klik WhatsApp dan permintaan sebut harga yang diterima mengikut bahasa. Kiraan ini dikumpulkan oleh laman dan tidak menyimpan identiti pelawat. Apabila diaktifkan, Google Analytics 4 menggunakan kuki analitik untuk mengukur lawatan ke halaman awam dan klik butang WhatsApp. Laman ini hanya menambah bahasa halaman pada acara klik WhatsApp. Halaman Hubungi Kami memuatkan peta daripada Google yang menerima permintaan pelayar anda. Google Maps dan WhatsApp menggunakan notis privasi masing-masing.','This website records daily totals for phone clicks, WhatsApp clicks and accepted quote requests by language. The website collects these totals without storing visitor identities in the counts. When enabled, Google Analytics 4 uses analytics cookies to measure visits to public pages and clicks on WhatsApp buttons. The site adds only the page language to the WhatsApp click event. The contact page loads a map from Google, which receives your browser request. Google Maps and WhatsApp each have their own privacy notice.'],
+  ['technology','Analitik & Teknologi Laman','Analytics & Website Technology','Laman menyimpan jumlah harian klik telefon, klik WhatsApp dan permintaan sebut harga yang diterima mengikut bahasa. Kiraan ini dikumpulkan oleh laman dan tidak menyimpan identiti pelawat. Apabila diaktifkan, Google Analytics 4 menggunakan kuki analitik untuk mengukur lawatan ke halaman awam, klik telefon dan WhatsApp, serta permintaan sebut harga baharu yang berjaya disimpan. Laman ini hanya menambah bahasa halaman pada acara hubungan ini. Halaman Hubungi Kami memuatkan peta daripada Google yang menerima permintaan pelayar anda. Google Maps dan WhatsApp menggunakan notis privasi masing-masing.','This website records daily totals for phone clicks, WhatsApp clicks and accepted quote requests by language. The website collects these totals without storing visitor identities in the counts. When enabled, Google Analytics 4 uses analytics cookies to measure visits to public pages, phone and WhatsApp clicks, and newly saved quote requests. The site adds only the page language to these contact events. The contact page loads a map from Google, which receives your browser request. Google Maps and WhatsApp each have their own privacy notice.'],
 ];
 const privacyPage = c => {
   const {t} = c;

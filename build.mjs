@@ -53,7 +53,7 @@ for(const lang of ['ms','en']){
   const desc=key==='home'?t('Pintu aluminium, tingkap, skrin mandian dan kaca kedai dari BUSRA di Seri Kembangan. Cover kawasan Lembah Klang dan sekitarnya. Minta sebut harga.','BUSRA in Seri Kembangan supplies aluminium doors, windows, shower screens and shopfront glass across the Klang Valley and surrounding areas. Request a quote.'):item.description[lang==='ms'?1:0];
   const title=key==='services'
     ? t('Perkhidmatan Aluminium, Kaca & Pembinaan di Lembah Klang','Aluminium, Glass & Construction Services in the Klang Valley')+' | BUSRA'
-    : pt+' | BUSRA'+(key==='home'||routes[key][0].startsWith('perkhidmatan')?' · Seri Kembangan':'');
+    : (key==='wall-glazing' && lang==='ms'?'Dinding Kaca (Wall Glazing)':pt)+' | BUSRA'+(key==='home'||routes[key][0].startsWith('perkhidmatan')?' · Seri Kembangan':'');
   const servicesActive=key==='services'||routes[key][0].startsWith('perkhidmatan/');
   const serviceIcons=['door-open','panels-top-left','shower-head','store','building-2','square','layout-panel-top','hard-hat'];
   const serviceItems=Object.keys(routes).filter(k=>routes[k][0].startsWith('perkhidmatan/')).map((k,i)=>

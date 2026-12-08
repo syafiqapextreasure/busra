@@ -7,6 +7,14 @@ import {publicOrigin} from '../src/public-origin.mjs';
 
 export async function renderPublic(request,env,preview=false) {
   const url=new URL(request.url);
+  if (!preview && ['GET','HEAD'].includes(request.method)
+      && ['aluminiumglassbudget.com','www.aluminiumglassbudget.com','busra.mail-82f.workers.dev'].includes(url.hostname)
+      && url.origin!==publicOrigin) {
+    const canonical=new URL(publicOrigin);
+    canonical.pathname=url.pathname==='/'?'/ms/':url.pathname;
+    canonical.search=url.search;
+    return Response.redirect(canonical,301);
+  }
   if (url.pathname==='/') return Response.redirect(new URL('/ms/',url),302);
   const original=await env.ASSETS.fetch(request);
   const type=original.headers.get('content-type')||'';

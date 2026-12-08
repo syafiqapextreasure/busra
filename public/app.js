@@ -62,6 +62,7 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
     throw Error(res.status===429?t('Terlalu banyak percubaan. Cuba lagi kemudian.','Too many attempts. Please try again later.'):t('Permintaan belum diterima. Semak butiran dan cuba lagi atau hubungi 019-727 5253.','Your request was not accepted. Check the details and try again or call 019-727 5253.'));
    }
    if(!/^BSS-\d{4}-[A-F0-9]{8}$/.test(result.reference))throw Error('Invalid response');
+   if(res.status===201) window.gtag?.('event','generate_lead',{site_language:ms?'ms':'en'});
    try{sessionStorage.setItem('busra-latest-reference',result.reference)}catch{}
    continueToWhatsApp(form,data,result.photoLinks || [],result.reference,service);
   }catch(err){status.textContent=err.message?.includes('019-')||err.message?.includes('attempts')||err.message?.includes('percubaan')?err.message:t('Gagal menghubungi pelayan. Butiran anda dikekalkan. Cuba lagi atau hubungi 019-727 5253.','Connection failed. Your details are still here. Retry or call 019-727 5253.');}
@@ -89,8 +90,9 @@ if(serviceMenu){
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href]');if(!link)return;
- const event=link.protocol==='tel:'?'phone':link.hostname==='wa.me'?'whatsapp':null;
- if(event==='whatsapp') window.gtag?.('event','whatsapp_click',{site_language:ms?'ms':'en'});
+ const businessChat=link.hostname==='wa.me' && link.pathname.replace(/\/$/,'')==='/60197275253';
+ const event=link.protocol==='tel:'?'phone':businessChat?'whatsapp':null;
+ if(event) window.gtag?.('event',event+'_click',{site_language:ms?'ms':'en'});
  if(event)fetch('/api/contact-click',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event,lang:ms?'ms':'en'}),keepalive:true}).catch(()=>{});
 });
 
