@@ -39,7 +39,7 @@ function icon(id){
 }
 const fastHeroes = { home: 'home-hero', 'aluminium-doors': 'doors-hero' };
 const heroSizes = '(max-width: 880px) 100vw, 56vw';
-const heroAvifSet = id => [480,720,960,1536].map(w => `/media/${id}-${w}.avif ${w}w`).join(', ');
+const heroAvifSet = id => [480,720,768,960,1536].map(w => `/media/${id}-${w}.avif ${w}w`).join(', ');
 const cssSource = name => fs.readFileSync('src/'+name+'.css','utf8');
 const homeStyles = cssSource('site') + cssSource('experience');
 const doorStyles = cssSource('site') + cssSource('inner') + cssSource('experience');
@@ -50,7 +50,7 @@ function pageAssets(key) {
 }
 function img(id,alt='',cls=''){
  const base='/media/'+esc(id);
- const lead=id.endsWith('-hero');
+ const lead=cls==='main-photo' || cls==='in-hero-photo' || cls==='in-gallery-main';
  const sizes=cls==='in-gallery-main'||id==='project-detail-hero'?'94vw':lead?heroSizes:'auto, (max-width: 880px) 92vw, 40vw';
  const image = `<img data-site-photo src="${base}.webp" srcset="${base}-480.webp 480w, ${base}-960.webp 960w, ${base}.webp 1536w" sizes="${sizes}" alt="${esc(alt)}" class="${esc(cls)}" decoding="async" ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
  if (Object.values(fastHeroes).includes(id) && (cls==='main-photo' || cls==='in-hero-photo')) {

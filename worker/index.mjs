@@ -26,8 +26,38 @@ export async function renderPublic(request,env,preview=false) {
   const measurementId=env.GA4_MEASUREMENT_ID;
   if (html && !preview && url.origin===productionOrigin && /^\/(ms|en)\//.test(url.pathname)
       && !/\/(terima-kasih|thank-you)\/?$/.test(url.pathname) && /^G-[A-Z0-9]+$/.test(measurementId || '')) {
-    const tag=`<script defer fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurementId}',{page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:'',allow_google_signals:false,allow_ad_personalization_signals:false});</script>`;
+    // Let the critical photo finish before analytics competes for the network.
+    // Interactions can start the tag sooner. Events queue in their original order.
+    const tag=`<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','${measurementId}',{page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:'',allow_google_signals:false,allow_ad_personalization_signals:false});
+(function(){
+  let started=false;
+  function start(){
+    if(started)return;
+    started=true;
+    const script=document.createElement('script');
+    script.async=true;
+    script.fetchPriority='low';
+    script.src='https://www.googletagmanager.com/gtag/js?id=${measurementId}';
+    document.head.append(script);
+  }
+  function startWhenIdle(){
+    if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:500});
+    else start();
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    const hero=document.querySelector('.hero-picture img');
+    if(!hero || hero.complete){startWhenIdle();return}
+    hero.addEventListener('load',startWhenIdle,{once:true});
+    hero.addEventListener('error',startWhenIdle,{once:true});
+  },{once:true});
+  document.addEventListener('pointerdown',start,{once:true,passive:true});
+  document.addEventListener('keydown',start,{once:true});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)start()});
+})();</script>`;
     document=document.replace('</head>',tag+'</head>');
   }
   const headers=new Headers(original.headers);
