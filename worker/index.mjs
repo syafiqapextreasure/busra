@@ -26,7 +26,7 @@ export async function renderPublic(request,env,preview=false) {
   const measurementId=env.GA4_MEASUREMENT_ID;
   if (html && !preview && url.origin===productionOrigin && /^\/(ms|en)\//.test(url.pathname)
       && !/\/(terima-kasih|thank-you)\/?$/.test(url.pathname) && /^G-[A-Z0-9]+$/.test(measurementId || '')) {
-    const tag=`<script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script>
+    const tag=`<script defer fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurementId}',{page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:'',allow_google_signals:false,allow_ad_personalization_signals:false});</script>`;
     document=document.replace('</head>',tag+'</head>');
   }

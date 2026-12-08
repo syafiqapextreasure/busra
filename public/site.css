@@ -467,13 +467,7 @@ img[data-site-photo][data-loading] {
   background-size: min(20%,54px) auto, 40px 3px, cover;
   background-repeat: no-repeat;
 }
-@media (prefers-reduced-motion:no-preference) {
-  img[data-site-photo][data-loading] { animation: photo-loading 1.3s ease-in-out infinite alternate; }
-  @keyframes photo-loading {
-    from { background-size: min(20%,54px) auto, 12px 3px, cover; }
-    to { background-size: min(20%,54px) auto, 46px 3px, cover; }
-  }
-}
+.hero-picture { display: contents; }
 .trade-section { background: #f1f6f3; }
 .trade-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.7rem,1.4vw,1.4rem); }
 .trade-grid article { display: flex; flex-direction: column; overflow: hidden; background: white; border: 1px solid #d5e1d9; border-radius: .6rem; }

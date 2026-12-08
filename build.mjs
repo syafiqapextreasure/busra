@@ -37,11 +37,26 @@ function icon(id){
  svg=svg.replace(/\s+class="[^"]*"/,'').replace(/<svg\b/,'<svg class="glyph" aria-hidden="true" focusable="false"');
  cache.set(id,svg);return svg;
 }
+const fastHeroes = { home: 'home-hero', 'aluminium-doors': 'doors-hero' };
+const heroSizes = '(max-width: 880px) 100vw, 56vw';
+const heroAvifSet = id => [480,720,960,1536].map(w => `/media/${id}-${w}.avif ${w}w`).join(', ');
+const cssSource = name => fs.readFileSync('src/'+name+'.css','utf8');
+const homeStyles = cssSource('site') + cssSource('experience');
+const doorStyles = cssSource('site') + cssSource('inner') + cssSource('experience');
+function pageAssets(key) {
+ const hero = fastHeroes[key];
+ if (!hero) return '<link rel="stylesheet" href="/site.css">';
+ return `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroAvifSet(hero)}" imagesizes="${heroSizes}" fetchpriority="high"><style>${key==='home'?homeStyles:doorStyles}</style>`;
+}
 function img(id,alt='',cls=''){
  const base='/media/'+esc(id);
  const lead=id.endsWith('-hero');
- const sizes=cls==='in-gallery-main'||id==='project-detail-hero'?'94vw':lead?'(max-width: 880px) 100vw, 56vw':'auto, (max-width: 880px) 92vw, 40vw';
- return `<img data-site-photo src="${base}.webp" srcset="${base}-480.webp 480w, ${base}-960.webp 960w, ${base}.webp 1536w" sizes="${sizes}" alt="${esc(alt)}" class="${esc(cls)}" decoding="async" ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
+ const sizes=cls==='in-gallery-main'||id==='project-detail-hero'?'94vw':lead?heroSizes:'auto, (max-width: 880px) 92vw, 40vw';
+ const image = `<img data-site-photo src="${base}.webp" srcset="${base}-480.webp 480w, ${base}-960.webp 960w, ${base}.webp 1536w" sizes="${sizes}" alt="${esc(alt)}" class="${esc(cls)}" decoding="async" ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
+ if (Object.values(fastHeroes).includes(id) && (cls==='main-photo' || cls==='in-hero-photo')) {
+  return `<picture class="hero-picture"><source type="image/avif" srcset="${heroAvifSet(id)}" sizes="${sizes}">${image}</picture>`;
+ }
+ return image;
 }
 const wa='https://wa.me/60197275253';
 for(const lang of ['ms','en']){
@@ -82,7 +97,7 @@ for(const lang of ['ms','en']){
   if(key==='faq')dataGraph.push(faqSchema(t));
   if(key!=='home')dataGraph.push(crumbSchema);
   if(routes[key][0].startsWith('perkhidmatan/'))dataGraph.push({'@context':'https://schema.org','@type':'Service',name:pt,description:desc,url:origin+url(key),provider:{'@id':origin+'/#busra'},areaServed});
-  const html=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+url(key)}">${['ms','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+urlFor(key,l==='en'?'en':'ms')}">`).join('')}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${origin+url(key)}"><meta property="og:image" content="${origin}/media/${socialPhoto}.webp"><meta name="theme-color" content="#062a42">${key==='quote-confirmation'?'<meta name="robots" content="noindex,follow">':''}<link rel="icon" href="/media/brand-mark.svg"><link rel="stylesheet" href="/site.css"><link rel="preload" as="font" type="font/woff2" crossorigin href="/inter.woff2"><script type="application/ld+json">${JSON.stringify(dataGraph)}</script><script type="module" src="/app.js"></script>${key==='site-works'?'<script type="module" src="/works.js"></script>':''}${key==='blog'||article?'<script type="module" src="/blog.js"></script>':''}</head><body data-confirm="${url('quote-confirmation')}"><a class="skip" href="#main">${t('Langkau ke kandungan','Skip to content')}</a>${header}<main id="main">${key==='home'?home(ctx):item.render(ctx)}</main>${footer}</body></html>`;
+  const html=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+url(key)}">${['ms','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+urlFor(key,l==='en'?'en':'ms')}">`).join('')}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${origin+url(key)}"><meta property="og:image" content="${origin}/media/${socialPhoto}.webp"><meta name="theme-color" content="#062a42">${key==='quote-confirmation'?'<meta name="robots" content="noindex,follow">':''}<link rel="icon" href="/media/brand-mark.svg">${pageAssets(key)}<link rel="preload" as="font" type="font/woff2" crossorigin href="/inter.woff2"><script type="application/ld+json">${JSON.stringify(dataGraph)}</script><script type="module" src="/app.js"></script>${key==='site-works'?'<script type="module" src="/works.js"></script>':''}${key==='blog'||article?'<script type="module" src="/blog.js"></script>':''}</head><body data-confirm="${url('quote-confirmation')}"><a class="skip" href="#main">${t('Langkau ke kandungan','Skip to content')}</a>${header}<main id="main">${key==='home'?home(ctx):item.render(ctx)}</main>${footer}</body></html>`;
   write(url(key).slice(1)+'index.html',html);
  }
 }
